@@ -17,7 +17,8 @@
         "base"
     ],
     "extra": {
-        "preview_url": "https://templates.microweber.com/barbershop/public"
+        "preview_url": "https://templates.microweber.com/barbershop/public",
+        "target-dir": "Barbershop"
     },
-    "target-dir": "Barbershop"
+    "license": "MIT"
 }
