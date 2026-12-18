@@ -57,6 +57,18 @@
         font-weight: 600;
     }
     .shop-btn:hover { background: #73583c; color: #fff; }
+    .shop-menu-btn {
+        display: none;
+        width: 25px;
+        height: 25px;
+        border: 0;
+        background: transparent;
+        padding: 0;
+        flex-direction: column;
+        justify-content: center;
+        gap: 4px;
+    }
+    .shop-menu-btn span { display: block; width: 18px; height: 2px; background: #fff; }
     .shop-hero {
         position: relative;
         min-height: 640px;
@@ -71,11 +83,11 @@
         content: "";
         position: absolute;
         inset: 0;
-        background: rgba(20, 12, 8, 0.45);
+        background: rgba(20, 12, 8, 0.32);
     }
     .shop-hero-copy { position: relative; z-index: 1; max-width: 760px; padding: 48px 20px 80px; }
     .shop-hero h1 { font-size: 64px; font-weight: 600; margin: 0 0 16px; color: #fff; }
-    .shop-hero p { margin: 0 auto; max-width: 640px; font-size: 16px; line-height: 1.5; }
+    .shop-hero p { margin: 0 auto; max-width: 640px; font-size: 16px; line-height: 1.5; color: #fff; }
     .shop-down {
         position: absolute;
         left: 50%;
@@ -176,6 +188,10 @@
     .shop-footer p, .shop-footer a { color: #eee; font-size: 15px; line-height: 1.5; }
     .shop-footer ul { list-style: none; margin: 18px 0 0; padding: 0; display: flex; gap: 18px; }
     .shop-footer ul a { color: #b08968; }
+    .shop-social { display: flex; gap: 14px; margin-top: 12px; }
+    .shop-social a { color: #b08968; width: 22px; height: 22px; }
+    .shop-social svg { width: 18px; height: 18px; fill: currentColor; display: block; }
+    .shop-footer .shop-k { color: #aaa; font-size: 13px; margin: 0 0 4px; }
     .shop-copy {
         background: #f4f4f4;
         color: #777;
@@ -184,9 +200,22 @@
         font-size: 13px;
     }
     @media (max-width: 800px) {
-        .shop-bar, .shop-info-grid, .shop-service, .shop-style-grid, .shop-footer-grid { display: block; }
-        .shop-nav, .shop-btn { margin-top: 8px; }
-        .shop-hero { min-height: 460px; }
+        .shop-bar { flex-wrap: nowrap; gap: 10px; }
+        .shop-wordmark { white-space: nowrap; }
+        .shop-menu-btn { display: inline-flex; }
+        .shop-header nav { display: none; }
+        .shop-header.is-open nav {
+            display: block;
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 72px;
+            background: #0d0d0d;
+            padding: 8px 16px 16px;
+        }
+        .shop-header.is-open .shop-nav { flex-direction: column; gap: 12px; }
+        .shop-info-grid, .shop-service, .shop-style-grid, .shop-footer-grid { display: block; }
+        .shop-hero { min-height: 70vh; }
         .shop-hero h1 { font-size: 40px; }
         .shop-service img, .shop-info-grid div, .shop-style-grid figure { margin-top: 18px; }
         .shop-mission h2 { font-size: 26px; }
@@ -198,7 +227,8 @@
 <div class="shop" id="top">
     <header class="shop-header">
         <div class="shop-bar">
-            <a class="shop-wordmark" href="#top">The Barbershop</a>
+            <a class="shop-wordmark" href="#top">Your Logo</a>
+            <button class="shop-menu-btn" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
             <nav aria-label="Primary">
                 <ul class="shop-nav">
                     <li><a href="#top">Home</a></li>
@@ -210,7 +240,7 @@
         </div>
     </header>
 
-    <section class="shop-hero" style="background-image: linear-gradient(rgba(20,12,8,0.35), rgba(20,12,8,0.45)), url('{{ template_asset('img/shop/hero-chairs.jpg') }}');">
+    <section class="shop-hero" style="background-image: url('{{ template_asset('img/shop/hero-chairs.jpg') }}?v=2');">
         <div class="shop-hero-copy">
             <h1>The Barbershop</h1>
             <p>Taking care of your vision is our mission. Trust our professionals with many years of experience to take care of your vision</p>
@@ -244,11 +274,11 @@
             <h3>Mustache shaping</h3>
             <p>The good vision is a great business card. In addition to dressing well, we must also take care of our appearance. In our salon you will receive the desired attention. We will take care of the transformation of your appearance. We can try new styles, depending on your preferences.</p>
         </div>
-        <img src="{{ template_asset('img/shop/mustache.jpg') }}" alt="Barber trimming a mustache">
+        <img src="{{ template_asset('img/shop/mustache.jpg') }}?v=2" alt="Barber trimming a mustache">
     </section>
 
     <section class="shop-service">
-        <img src="{{ template_asset('img/shop/beard.jpg') }}" alt="Straight razor along a beard">
+        <img src="{{ template_asset('img/shop/beard.jpg') }}?v=2" alt="Scissors along a beard">
         <div>
             <h3>Beard shaping</h3>
             <p>The good vision is a great business card. In addition to dressing well, we must also take care of our appearance. In our salon you will receive the desired attention. We will take care of the transformation of your appearance. We can try new styles, depending on your preferences.</p>
@@ -260,7 +290,7 @@
             <h3>Hairstyle styling</h3>
             <p>The good vision is a great business card. In addition to dressing well, we must also take care of our appearance. In our salon you will receive the desired attention. We will take care of the transformation of your appearance. We can try new styles, depending on your preferences.</p>
         </div>
-        <img src="{{ template_asset('img/shop/haircut.jpg') }}" alt="Clippers finishing a short haircut">
+        <img src="{{ template_asset('img/shop/haircut.jpg') }}?v=2" alt="Scissors at the back of the head">
     </section>
 
     <section class="shop-style">
@@ -275,11 +305,11 @@
         <p class="shop-lead">You will enjoy on a great athmosphere and good music.</p>
         <div class="shop-style-grid">
             <figure>
-                <img src="{{ template_asset('img/shop/salon-row.jpg') }}" alt="Row of chairs in a dark salon">
+                <img src="{{ template_asset('img/shop/salon-row.jpg') }}?v=2" alt="Long mirror and a row of chairs">
                 <figcaption><p>Nice place with nice people. You will find this in our salon. Come and see for yourself.</p></figcaption>
             </figure>
             <figure>
-                <img src="{{ template_asset('img/shop/pomade.jpg') }}" alt="Open tin of hair cream and a wooden comb">
+                <img src="{{ template_asset('img/shop/pomade.jpg') }}?v=2" alt="Pomade tin, a box with a face, and a comb">
                 <figcaption><p>We work only with the highest quality cosmetics on the market. This guarantees the quality we offer you.</p></figcaption>
             </figure>
         </div>
@@ -306,8 +336,8 @@
     <footer class="shop-footer" id="contacts">
         <div class="shop-footer-grid">
             <div>
-                <h2>The Barbershop</h2>
-                <p>6100 Hackett Plain Suite 705<br>Palo Alto, CA</p>
+                <h2>Your Logo</h2>
+                <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
                 <ul>
                     <li><a href="#top">Home</a></li>
                     <li><a href="#prices">Prices</a></li>
@@ -315,15 +345,32 @@
                 </ul>
             </div>
             <div>
-                <p>Phone</p>
-                <p><a href="tel:+1234567890">+1 234 567 890</a></p>
+                <p class="shop-k">Phone</p>
+                <p><a href="tel:1234567890">123-456-7890</a></p>
+                <p class="shop-k">Email</p>
+                <p><a href="mailto:mail@yourcompany.com">mail@yourcompany.com</a></p>
+                <p class="shop-k">Social</p>
+                <div class="shop-social">
+                    <a href="https://facebook.com/" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H7v3h3v7h3v-7h3l1-3h-4v-2c0-.6.4-1 1-1z"/></svg></a>
+                    <a href="https://twitter.com/" aria-label="Twitter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7.4c-.6.3-1.2.4-1.9.5a3.3 3.3 0 0 0 1.4-1.8 6.6 6.6 0 0 1-2.1.8 3.3 3.3 0 0 0-5.6 3 9.3 9.3 0 0 1-6.8-3.4 3.3 3.3 0 0 0 1 4.4 3.3 3.3 0 0 1-1.5-.4v.1a3.3 3.3 0 0 0 2.6 3.2 3.3 3.3 0 0 1-1.5.1 3.3 3.3 0 0 0 3.1 2.3A6.6 6.6 0 0 1 4 17.5 9.3 9.3 0 0 0 9 19c6 0 9.3-5 9.3-9.3v-.4A6.5 6.5 0 0 0 20 7.4z"/></svg></a>
+                    <a href="https://youtube.com/" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 12.2s0-3.2-.4-4.6c-.2-.9-.9-1.6-1.8-1.8C19.2 5.4 12 5.4 12 5.4s-7.2 0-8.8.4c-.9.2-1.6.9-1.8 1.8C1 9 1 12.2 1 12.2s0 3.2.4 4.6c.2.9.9 1.6 1.8 1.8 1.6.4 8.8.4 8.8.4s7.2 0 8.8-.4c.9-.2 1.6-.9 1.8-1.8.4-1.4.4-4.6.4-4.6zM9.8 15.5v-6.6l6.2 3.3-6.2 3.3z"/></svg></a>
+                </div>
             </div>
             <div>
-                <p>Email</p>
-                <p><a href="mailto:info@company.com">info@company.com</a></p>
+                <p class="shop-k">California</p>
+                <p>21 Lebsack Harbor Apt. 276 Palo Alto, CA</p>
+                <p class="shop-k">New York</p>
+                <p>74 Howell Islands Suite 834 Rochester, NY</p>
             </div>
         </div>
     </footer>
-    <p class="shop-copy">© All Rights Reserved. The Barbershop</p>
+    <p class="shop-copy">© All Rights Reserved. Your Website Design</p>
 </div>
+<script>
+    document.querySelector('.shop-menu-btn').addEventListener('click', function () {
+        var header = document.querySelector('.shop-header');
+        var open = header.classList.toggle('is-open');
+        this.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+</script>
 @endsection
