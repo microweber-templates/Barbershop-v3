@@ -141,7 +141,7 @@
         align-items: center;
     }
     .shop-service img { width: 100%; height: 320px; object-fit: cover; display: block; }
-    .shop-service h3 { font-size: 32px; margin: 0 0 14px; font-weight: 600; }
+    .shop-service h3 { font-size: 32px; margin: 0 0 14px; font-weight: 600; color: rgb(32, 32, 32); }
     .shop-service p { margin: 0; color: #666; line-height: 1.6; font-size: 15px; }
     .shop-style {
         background: #000;
@@ -151,7 +151,7 @@
     }
     .shop-style-mark { width: 54px; height: 54px; margin-bottom: 8px; }
     .shop-style h2 { color: #fff; font-size: 40px; margin: 8px 0 14px; font-weight: 600; }
-    .shop-style .shop-lead { margin: 0; font-size: 15px; }
+    .shop-style .shop-lead { margin: 0; font-size: 15px; color: rgb(255, 255, 255); }
     .shop-style-grid {
         max-width: 820px;
         margin: 48px auto 0;
@@ -163,10 +163,11 @@
     .shop-style-grid img { width: 100%; height: 280px; object-fit: cover; display: block; }
     .shop-style-grid p { margin: 14px 0 0; font-size: 14px; line-height: 1.5; color: #eee; }
     .shop-prices { background: #f7f7f7; padding: 80px 20px 90px; }
-    .shop-prices h2 { text-align: center; font-size: 36px; margin: 0 0 48px; font-weight: 600; }
+    .shop-prices h2 { text-align: center; font-size: 36px; margin: 0 0 48px; font-weight: 600; color: rgb(32, 32, 32); }
     .shop-price-list { max-width: 760px; margin: 0 auto; }
     .shop-price { margin: 0 0 28px; }
-    .shop-price h3 { margin: 0 0 8px; font-size: 18px; font-weight: 650; }
+    .shop-price h3 { margin: 0 0 8px; font-size: 18px; font-weight: 650; color: rgb(32, 32, 32); }
+    .shop-price-line span { color: rgb(32, 32, 32); }
     .shop-price-line {
         display: flex;
         justify-content: space-between;
