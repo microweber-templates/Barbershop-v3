@@ -221,6 +221,23 @@
         .shop-service img, .shop-info-grid div, .shop-style-grid figure { margin-top: 18px; }
         .shop-mission h2 { font-size: 26px; }
     }
+/* mw-menu-close */
+.shop-header.is-open .shop-menu-btn { position: relative; }
+.shop-header.is-open .shop-menu-btn span { visibility: hidden; }
+.shop-header.is-open .shop-menu-btn::before {
+    content: "\00d7";
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 32px;
+    line-height: 1;
+    font-weight: 300;
+    pointer-events: none;
+}
+
 </style>
 @endsection
 
@@ -374,4 +391,40 @@
         this.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
 </script>
+<script>
+/* mw-menu-close */
+(function () {
+    var root = document.querySelector('.shop-header');
+    var btn = document.querySelector('.shop-menu-btn');
+    var nav = document.querySelector('.shop-nav');
+    if (!root || !nav) return;
+    function isOpen() { return root.classList.contains('is-open'); }
+    function closeMenu() {
+        root.classList.remove('is-open');
+        if (btn) {
+            btn.setAttribute('aria-expanded', 'false');
+            btn.setAttribute('aria-label', 'Menu');
+        }
+    }
+    root.addEventListener('click', function (event) {
+        if (event.target.closest('a')) closeMenu();
+    });
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') closeMenu();
+    });
+    document.addEventListener('click', function (event) {
+        if (!isOpen()) return;
+        if (root.contains(event.target)) return;
+        closeMenu();
+    });
+    if (btn) {
+        btn.addEventListener('click', function () {
+            var open = isOpen();
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            btn.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+        });
+    }
+})();
+</script>
+
 @endsection
