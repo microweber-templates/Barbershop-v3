@@ -356,7 +356,7 @@
         <div class="shop-footer-grid">
             <div>
                 <h2>Your Logo</h2>
-                <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
+                <p>Classic cuts, hot towel shaves and good conversation since day one.</p>
                 <ul>
                     <li><a href="#top">Home</a></li>
                     <li><a href="#prices">Prices</a></li>
